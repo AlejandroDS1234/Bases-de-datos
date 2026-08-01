@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div><h1>Mi Plataforma Digital</h1></div>
+        <nav>
+            <a href="{{ url_for('index') }}#Hero">Inicio</a>
+            <a href="{{ url_for('index') }}#Servicios">Servicios</a>
+            <a href="{{ url_for('index') }}#Contacto">Contacto</a>
+            <a href="{{ url_for('producto') }}">Productos</a>
+            <a href="{{ url_for('carrito') }}">Carrito</a>
+        </nav>
+    </header>
+    <main>
+        <section class="pasarela">
+            <div class="pasarela-col izquierda">
+                <h2>Carrito de compras</h2>
+                <div class="produc_list">
+                    {% for productoo in productos %}
+                        <div class="producto-item">
+                            <img src="{{ productoo.imagen }}" >
+                            <div>
+                                <h4>{{ productoo.nombre }}</h4>
+                                <p>Total: {{ productoo.precio }}</p>
+                                <small>Cantidad: {{ productoo.cantidad }}</small>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p>El carrito está vacío.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="pasarela-col derecha">
+                <h2>Pago con NEQUI</h2>
+                <form class="pago-form" id="formCarrito">
+                    <div class="datos-pago">
+                        <label>Teléfono NEQUI:
+                            <input type="text" name="telefono" placeholder="3001234567" required>
+                        </label>
+                        <label>Documento:
+                            <input type="text" name="documento" placeholder="Cédula" required>
+                        </label>
+                    </div>
+
+                    <div class="resumen">
+                        <h3>Resumen</h3>
+                        <p>Productos: {{ productos|length }}</p>
+                        <p>Total: {{ total|default(0) }}</p>
+                        <button class="btn-pagar">Pagar con NEQUI</button>
+                    </div>
+                </form>
+        </section>
+    </main>
+</body>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</html>

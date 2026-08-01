@@ -1,0 +1,58 @@
+:root {
+    --color_fondo: #8ac3ec;
+    --color_bordes: #f0f0f0;
+    --color_botones: #03b5b2;
+    --color_botones_hover: #054274;
+    --color_texto: #000;
+
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--color_texto);
+}
+
+body{
+    background-color: var(--color_fondo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+.imagen_principal{
+    width: 80vh;
+    height: 20vw;
+    border: 3px solid var(--color_bordes);
+    border-radius: 10px;
+    margin: 20px;
+
+
+}
+
+.botones{
+    display: flex;
+    gap: 10px;
+    margin: 20px;
+    margin-bottom: 0;
+}
+
+button{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--color_botones);
+    color: var(--color_texto);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover{
+    background-color: var(--color_botones_hover);
+    color: var(--color_botones);
+}

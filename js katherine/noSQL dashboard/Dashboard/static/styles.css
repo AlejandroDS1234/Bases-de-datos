@@ -1,0 +1,182 @@
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+}
+
+:root {
+  /* --- LECTURA Y FONDOS NEUTROS (Base indispensable) --- */
+  --bg-main: #f4f7f6;        /* Fondo claro con un toque frío */
+  --bg-surface: #ffffff;     /* Fondo de tarjetas y contenedores */
+  --text-primary: #0a1f29;   /* Texto casi negro para máxima legibilidad */
+  --text-secondary: #526b77; /* Texto atenuado para descripciones */
+  --text-on-dark-primary: #ffffff;   /* Blanco puro para títulos y texto fuerte */
+  --text-on-dark-muted: #cbd5e1;     /* Gris claro para subtítulos o texto secundario */
+  --text-on-dark-link: #99f2c8;      /* Verde menta claro (Color 3) para enlaces/hovers */
+
+  /* --- ASIGNACIÓN DE TU PALETA (De izquierda a derecha de la imagen) --- */
+  --color-1-darkblue: #064b65;   /* Azul Oscuro: Menús, headers y títulos */
+  --color-2-cyan: #0099cc;       /* Cian: Botones principales y enlaces */
+  --color-3-mint: #99f2c8;       /* Menta Claro: Fondos sutiles o alertas */
+  --color-4-teal: #1f9c85;       /* Verde Azulado: Elementos secundarios */
+  --color-5-green: #5cd65c;      /* Verde Vivo: Éxito o acentos llamativos */
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.input {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--color-2-cyan);
+    border-radius: 20px;
+    width: 100%;
+    transition: border-radius 0.3s ease;
+    text-align: center;
+    min-height: 40px;
+}
+
+.input:open {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Titulo */
+
+.titulo {
+    grid-area: titulo;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding: 0 1rem;
+    background-color: var(--color-1-darkblue);
+}
+
+.titulo .titulo-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo h1 {
+    font-size: 2rem;
+    color: var(--text-on-dark-primary);
+}
+
+.titulo small {
+    font-size: 1rem;
+    color: var(--text-on-dark-muted);
+}
+
+.titulo .logo {
+    animation: pulse 5s infinite;
+    color: var(--text-on-dark-link);
+    height: 90%;
+}
+
+
+/* Tabla */
+
+.tabla {
+    grid-area: tabla;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.tabla .filtros {
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    max-height: 50px;
+}
+
+.tabla .orden {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.tabla table {
+    width: 100%;
+    height: max-content;
+    border:#0099cc solid 1px;
+    background-color: var(--bg-surface);
+}
+
+.tabla td {
+    padding: 0.25rem;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+.tabla th {
+    background-color: var(--color-1-darkblue);
+    padding: 0.5rem;
+    color: var(--text-on-dark-primary);
+}
+
+
+
+
+
+.lateral {
+    grid-area: lateral;
+    padding: 1rem 2rem 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    background-color: var(--bg-surface);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    height: max-content;
+    max-height: 120px;
+}
+
+.card-grafico {
+    max-height: 100%;
+    height: 60%;
+
+}
+
+#dashboard {
+    display: grid;
+    grid-template-rows: 15vh 2fr;
+    grid-template-columns: 3fr 1fr;
+    grid-template-areas:
+        "titulo titulo"
+        "tabla lateral";
+    background-color: var(--bg-main);
+}

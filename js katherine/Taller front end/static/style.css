@@ -1,0 +1,377 @@
+
+:root {
+    --color_fondo: #E8E2DB;
+    --color_encabezados: #1A3263;
+    --color_encabezados_claro: #547792;
+    --texto_claro:#fff;
+    --texto_oscuro: #000;
+    --color_sombras: rgba(128, 128, 128, 1);
+    --color_seccion: #FAB95B;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    width: 100%;
+    height: 100vh;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.encabezado {
+    width: 100%;
+    height: 20vh;
+    background: linear-gradient(to right, var(--color_encabezados), var(--color_encabezados_claro))   ;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid black;
+}
+.encabezado div {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.encabezado nav {
+    flex: 1;
+    background-color: var(--color_encabezados_claro);
+    display: flex;
+    gap: 10%;
+    align-items: center;
+    justify-content: center;
+}
+
+.encabezado nav a {
+    color: var(--texto_claro);
+}
+
+
+
+
+
+
+main {
+    width: 100%;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color_fondo); 
+    padding: 20px;   
+}
+.seccion {
+    width: 90vw;
+    height: max-content;
+    min-height: 80vh;
+    margin: 20px;
+    box-shadow: 3px 3px 5px 2px var(--color_sombras);
+    background-color: var(--color_seccion);
+    padding: 5%;
+}
+#Hero{
+    display: flex;
+    height: 80vh;
+}
+
+#Hero img {
+    flex: 1;
+    border-radius: 20px;
+}
+
+#Hero div {
+    flex: 1;
+    font-size: 30px;
+}
+
+
+
+
+
+
+#Servicios{
+    font-size: 20px;
+}
+
+#Servicios div {
+    display: flex;
+    align-items: center;
+   
+    margin: 10px;
+}
+
+.tarjeta {
+    font-size: 14px;
+    width: 20vw;
+    min-height: 70vh;
+    height: max-content;
+    max-height: 80vh;
+    background-color: var(--color_encabezados);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 20px;
+    box-shadow: 3px 3px 5px 2px var(--color_sombras);
+    color: #fff;
+
+}
+.tarjeta img {
+    width: 80% !important;
+    height: 30% !important;
+    overflow: hidden;
+    margin-bottom: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    box-shadow: -3px -3px 5px 2px var(--color_sombras);
+    cursor: pointer;
+
+}
+
+
+
+.pasarela {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 20px;
+}
+
+.pasarela-col {
+    background: var(--color_seccion);
+    color: #fff;
+    border: 2px solid var(--color_encabezados_claro);
+    border-radius: 12px;
+    box-shadow: 3px 3px 9px rgba(0,0,0,.15);
+    padding: 18px;
+}
+
+.pasarela-col.izquierda {
+    flex: 1 1 320px;
+    min-width: 280px;
+    max-width: 520px;
+}
+
+.pasarela-col.derecha {
+    flex: 2 1 520px;
+    min-width: 320px;
+}
+
+.pasarela h2 {
+    margin-bottom: 14px;
+    color: var(--color_encabezados);
+}
+
+.metodo-pago label,
+.datos-pago label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.metodo-pago label input {
+    margin-right: 8px;
+}
+
+.pasarela input[type="text"] {
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.resumen {
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background: #f8f8f8;
+}
+
+.resumen h3 {
+    margin-bottom: 10px;
+}
+
+.btn-pagar {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    background: var(--color_encabezados);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.produc_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.producto-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--color_encabezados_claro);
+    border-radius: 10px;
+    background: #fff;
+    color: #000;
+    align-items: center;
+}
+
+.producto-item h4,
+.producto-item p,
+.producto-item small {
+    color: #000;
+}
+
+.producto-item img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.producto-item h4 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+@media (max-width: 950px) {
+    .pasarela {
+        flex-direction: column;
+    }
+}
+
+footer {
+    width: 100%;
+    height: 10vh;
+    background: linear-gradient(to right, var(--color_encabezados), var(--color_encabezados_claro));
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid black;
+    padding: 20px;
+    justify-content:center;
+    align-items: center ;
+}
+
+.tarjeta_expandida {
+    position: fixed;
+    bottom: 10vh;
+    right: 10vw;
+    background-color: var(--color_encabezados);
+    width: 80vw;
+    height: 80vh;
+    border-radius: 20px;
+    display: flex;
+    padding: 5%;
+    z-index: 2;
+    border: 3px solid #000;
+    gap: 5%;
+}
+
+.tarjeta_expandida div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: larger;
+    color:#fff;
+    max-width: 50%;
+    min-height: 100%;
+}
+
+.tarjeta_expandida img {
+    border-radius: 20px;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    max-height: max-content;
+}
+
+.fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.fondo:hover {
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+#Contacto {
+    display: flex;
+}
+
+#Contacto div{
+    flex: 1;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5%;
+}
+
+#Contacto form{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5%;
+    border: 3px solid #000;
+    border-radius: 20px;
+}
+
+#Contacto form div{
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    gap: 10px;
+    flex: 1;
+}
+
+.contactanos {
+    width: 100%;
+    background-color: var(--color_encabezados_claro);
+    color: #fff;
+}
+
+
+#Contacto textarea {
+    height: 20vh;
+    resize: none;
+}
+
+.boton {
+    background-color: var(--color_encabezados);
+    width: 80%;
+    border-radius: 20px;
+    color: var(--texto_claro)
+}
+
+.carousel-item {
+    display: flex;
+    flex-direction: row;
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Dashboard</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body id="dashboard">
+    <div class="titulo">
+      <div class="titulo-texto">
+        <h1>Dashboard De Aprendices</h1>
+        <small>Alejandro Ducuara Satizabal</small>
+      </div>
+      <div class="logo">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="100%"
+          height="100%"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-graduation-cap-icon lucide-graduation-cap"
+        >
+          <path
+            d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+          />
+          <path d="M22 10v6" />
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="tabla">
+      <div class="filtros">
+        <input
+          placeholder="Buscar por nombre..."
+          id="busqueda-nombre"
+          class="input"
+        />
+        <select id="busqueda-ficha" class="input">
+          <option value="">Buscar por ficha</option>
+          {% for ficha in fichas %}
+          <option value="{{ ficha }}">{{ ficha }}</option>
+          {% endfor %}
+        </select>
+        <select id="busqueda-ciudad" class="input">
+          <option value="">Buscar por ciudad</option>
+          {% for ciudad in ciudades %}
+          <option value="{{ ciudad }}">{{ ciudad }}</option>
+          {% endfor %}
+        </select>
+        <div class="orden">
+          <label
+            style="display: flex; align-items: center; width: 100%; height: 20%"
+            title="Promedio en orden ascendente"
+            for="asc"
+          >
+            <input type="radio" name="orden" value="asc" id="asc" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="100%"
+              height="100%"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-down-az-icon lucide-arrow-down-a-z"
+            >
+              <path d="m3 16 4 4 4-4" />
+              <path d="M7 20V4" />
+              <path d="M20 8h-5" />
+              <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" />
+              <path d="M15 14h5l-5 6h5" />
+            </svg>
+          </label>
+
+          <label
+            style="display: flex; align-items: center; width: 100%; height: 20%"
+            title="Promedio en orden descendente"
+            for="desc"
+          >
+            <input type="radio" name="orden" value="desc" id="desc" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="100%"
+              height="100%"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-down-za-icon lucide-arrow-down-z-a"
+            >
+              <path d="m3 16 4 4 4-4" />
+              <path d="M7 4v16" />
+              <path d="M15 4h5l-5 6h5" />
+              <path d="M15 20v-3.5a2.5 2.5 0 0 1 5 0V20" />
+              <path d="M20 18h-5" />
+            </svg>
+          </label>
+
+          <label
+            style="display: flex; align-items: center; width: 100%; height: 10%"
+            title="Sin ordenar"
+            for="no-order"
+          >
+            <input type="radio" name="orden" value="" checked id="no-order" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="100%"
+              height="100%"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-funnel-x-icon lucide-funnel-x"
+            >
+              <path
+                d="M12.531 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14v6a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341l.427-.473"
+              />
+              <path d="m16.5 3.5 5 5" />
+              <path d="m21.5 3.5-5 5" />
+            </svg>
+          </label>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Ciudad</th>
+            <th>Ficha</th>
+            <th>Programa</th>
+            <th>Promedio</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="datos-tabla"></tbody>
+      </table>
+    </div>
+
+    <div class="lateral">
+      <div class="card">
+        <h3>Total de aprendices</h3>
+        <p id="total-aprendices"></p>
+      </div>
+      <div class="card">
+        <h3>Promedio De Notas General</h3>
+        <p id="promedio-general"></p>
+      </div>
+      <div class="card card-grafico">
+        <canvas id="grafica"></canvas>
+      </div>
+    </div>
+    <!-- 1. ENLACE CORREGIDO: Script oficial de la librería desde Cloudflare CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 2. TU SCRIPT SÍNCRONO: Sin async ni defer para asegurar el orden de carga -->
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+  </body>
+</html>

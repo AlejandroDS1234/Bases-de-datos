@@ -1,0 +1,34 @@
+{
+    "personas": [
+        {
+            "Identifiacion": "123456789",
+            "nombre": "Pepito Perez",
+            "edad": 24,
+            "siguiendo": [
+                "Diomedez Diaz",
+                "Miguel Ángel",
+                "Leonardo da Vinci"
+            ]
+        },
+        {
+            "Identifiacion": "91283745",
+            "nombre": "Pepito Juarez",
+            "edad": 23,
+            "siguiendo": [
+                "Michelle Pfeiffer",
+                "Miguel Ángel",
+                "Daniel Day-Lewis"
+            ]
+        },
+        {
+            "Identifiacion": "987654321",
+            "nombre": "Jose Pepito",
+            "edad": 22,
+            "siguiendo": [
+                "Jason Earles",
+                "Verónica Sánchez",
+                "Ellen DeGeneres"
+            ]
+        }
+    ]
+}

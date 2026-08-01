@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--verde_claro);
+}
+
+:root  {
+    --verde_claro: rgb(218,216,204);
+    --verde_neutral: rgb(88,129,87);
+    --verde_oscuro: rgb(57,90,63);
+}
+
+option {
+    color: #000
+}
+
+body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100vh;
+    background-color: rgb(218,216,204);
+}
+
+.columnas {
+    margin: 10%;
+    background-color: var(--verde_neutral);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    border-radius: 8px;
+    border: 3px solid #000;
+}
+
+#agregar_productos {
+    grid-column: 1/2;
+}
+
+#productos {
+    grid-column: 2/3;
+}
+
+.campo {
+    width: 80%;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo input {
+    width: 100%;
+}
+
+button {
+    width: 80%;
+    border-radius: 8px;
+    background-color: rgb(162,177,138);
+    color: #000;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(57,90,63);
+}
+
+#productos_agregados {
+    width: 90%;
+    background-color: rgb(57,90,63);
+    height: 80%;
+    border-radius: 8px;
+    overflow-y: scroll;
+}
+
+.producto {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    margin: 2%;
+    padding: 3%;
+    background-color: var(--verde_neutral);
+    border-radius: 8px;
+    border: 3px solid #000;
+}
+ 
+input {
+    color: #000;
+}

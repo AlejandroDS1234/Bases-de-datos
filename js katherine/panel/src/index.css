@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  /* --- FONDOS Y SUPERFICIES (60%) --- */
+  --bg-main: #f8f9fa;       /* Fondo principal de la app/web */
+  --bg-surface: #ffffff;    /* Fondo de tarjetas, contenedores y bloques */
+  
+  /* --- NAVEGACIÓN Y MENÚS (30%) --- */
+  --nav-bg: #1e293b;        /* Fondo de la barra lateral o menú superior */
+  --nav-text: #ffffff;      /* Texto e iconos dentro del menú */
+  --nav-hover: #0ea5e9;     /* Color al pasar el cursor en el menú */
+
+  /* --- TIPOGRAFÍA Y TEXTOS --- */
+  --text-primary: #0f172a;   /* Títulos principales y textos fuertes */
+  --text-secondary: #64748b; /* Subtítulos, párrafos y texto de apoyo */
+
+  /* --- ACCIONES Y ESTADOS (10%) --- */
+  --action-primary: #0ea5e9; /* Botones principales (Call to Action) */
+  --action-success: #10b981; /* Mensajes de éxito, confirmación o check */
+}

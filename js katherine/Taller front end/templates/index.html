@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Plataforma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div><h1>Mi Plataforma Digital</h1></div>
+        <nav>
+            <a href="#Hero">Inicio</a>
+            <a href="#Servicios">Servicios</a>
+            <a href="#Contacto">Contacto</a>
+            <a href="{{ url_for('producto') }}">Productos</a>
+            <a href="{{ url_for('carrito') }}">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="Hero" class="seccion">
+            <div>
+                <h2>Bienvenido</h2>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odio explicabo aperiam cumque impedit vero, incidunt laborum consectetur non corporis expedita eum ea aliquid sint quaerat voluptatibus repellendus labore ut distinctio?</p>
+            </div>
+            <img src="https://i.pinimg.com/736x/9d/64/a6/9d64a6e49f5559f0df43d5955c62aee0.jpg">
+        </section>
+
+        <section id="Servicios" class="seccion">
+            <h2>Servicios</h2>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Aspernatur facilis repudiandae eius asperiores incidunt distinctio rem reprehenderit obcaecati suscipit in ratione at, explicabo a tempora similique quod porro soluta! Commodi.</p>
+            <div>
+                <div class="tarjeta tarjjeta" id="servicio1">
+                    <img src="https://st5.depositphotos.com/20408862/67295/i/450/depositphotos_672956510-stock-photo-flying-butterfly-human-hands-abstract.jpg">
+                    <h4>Servicio 1</h4>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat officiis dolorum fugiat non natus? Perspiciatis aut, nam, tempora asperiores consequuntur a incidunt modi cupiditate enim mollitia, eaque dolore dicta suscipit!</p>
+                </div>
+                <div class="tarjeta tarjjeta" id="servicio2">
+                    <img src="https://i.blogs.es/f7234d/imagen/1200_800.webp">
+                    <h4>Servicio 2</h4>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat officiis dolorum fugiat non natus? Perspiciatis aut, nam, tempora asperiores consequuntur a incidunt modi cupiditate enim mollitia, eaque dolore dicta suscipit!</p>
+                </div>
+                <div class="tarjeta tarjjeta" id="servicio3">
+                    <img src="https://www.cafedelescritor.com/wp-content/uploads/fotos-calidad-gratis.jpg">
+                    <h4>Servicio 3</h4>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat officiis dolorum fugiat non natus? Perspiciatis aut, nam, tempora asperiores consequuntur a incidunt modi cupiditate enim mollitia, eaque dolore dicta suscipit!</p>
+                </div>
+                <div class="tarjeta tarjjeta" id="servicio4">
+                    <img src="https://www.lavanguardia.com/files/image_607_341/uploads/2022/05/17/628374a0e3443.jpeg">
+                    <h4>Servicio 4</h4>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat officiis dolorum fugiat non natus? Perspiciatis aut, nam, tempora asperiores consequuntur a incidunt modi cupiditate enim mollitia, eaque dolore dicta suscipit!</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="Contacto" class="seccion">
+            <div>
+                <h2>Contactanos</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti, voluptatem dolorem. Provident, beatae. Natus suscipit ipsam provident ullam et sit ab possimus aut, nesciunt itaque recusandae doloribus facilis omnis assumenda?</p>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vitae at quo illum ea vel ipsa sapiente facilis voluptatum, tempore harum? Ut ad eligendi inventore eum eveniet fugit, asperiores harum autem?</p>
+            </div>
+            <form id="contactanos">
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" name="name" class="contactanos">
+                </div>
+                <div>
+                    <label for="opinion">Dejanos tu opinion:</label>
+                    <textarea name="opinion" id="opinion" class="contactanos"></textarea>
+                    <button class="boton" type="submit" id="enviar_comentario">Enviar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>Todos los derechos reservados</p>
+        <small>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequuntur, molestiae dolor inventore in, placeat ipsum nisi dolore ad quis consequatur sint ipsam nobis adipisci incidunt rerum neque voluptas, dignissimos quaerat.</small>
+    </footer>
+</body>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='comentarios.js') }}"></script>
+</html>

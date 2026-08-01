@@ -1,0 +1,10 @@
+{
+    "Identifiacion": "123456789",
+    "nombre": "Pepito Perez",
+    "edad": 25,
+    "siguiendo": [
+        "Diomedez Diaz",
+        "Miguel Ángel",
+        "Leonardo da Vinci"
+    ]
+}
